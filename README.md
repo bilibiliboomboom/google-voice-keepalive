@@ -1,24 +1,19 @@
-# Google Voice 保活（Muse Skill）
+# Muse 技能库
 
-给 Muse 用户的一键安装包：防止免费 Google Voice 号码因长期不用被回收。
+一个仓库、按分支存放多个 Muse 技能：
 
-## 它做什么
-- 建一个「Google Voice 保活面板」：统一状态头（登录是否真能发、调度活没活、本轮发了几位一眼看清）、号码自动获取（默认打码）
-- 同步近半年联系人，统计每位朋友「对方发我几次 / 我发对方几次」，勾选纳入发送，可起别名、设勿扰
-- 默认智能保活：距上次主动发出满 30 天才触发、每轮轮换 1 位好友发一句名句金句，活动频繁自动顺延；也可切固定定时（每周/每月给全部勾选好友发）
-- 防重复：每人每轮最多一条，手动补发不撞车；失败熔断只记一条、只通知一次，不刷日志
-- 到期前 24 小时只读预检登录，提前发现问题；金句发送前可预览换一句
-- 短信收发同步（留言区默认隐藏，不做拨打/接听）
+- `main` / `gv-keepalive`：Google Voice 保活（智能保活、防重复、失败熔断）
+- `swim-order-panel`：游泳秩序表解析筛查（接力组、人名多选暂存确认、刷新不丢）
 
-## 安装
-把本仓库的 `SKILL.md` 放到 Muse 的自定义技能目录（`~/workspace/custom-skills/google_voice_keepalive/SKILL.md`），然后对 Muse 说：「安装 GV 保活」。
+## Google Voice 保活
+防止免费 Google Voice 号码因长期不用被回收：建保活面板，默认智能保活（满 30 天无主动发出才触发、轮换 1 位好友发名句金句），防重复、失败熔断只通知一次、到期前预检登录。
 
-首次使用时 Muse 会打开 Google Voice 网页版登录（凭据走 Secure Vault 保存，之后自行登录发送、不用逐次审核；密码验证码不经过聊天）。若 Google 要求二次验证数字匹配，Muse 会把浏览器页面上的数字报给你，你在手机通知里点「是」再选那个数字即可。
+安装：把 `gv-keepalive` 分支的 `SKILL.md` 放到 `~/workspace/custom-skills/google_voice_keepalive/SKILL.md`，对 Muse 说「安装 GV 保活」。
 
-## 说明
-- 个人版 Google Voice 无官方 API，本方案通过已登录网页版操作；登录失效且无法自动恢复时才通知你。
-- 金句来源：一言 hitokoto（https://hitokoto.cn），失败回退本地金句库。
-- 只给已商量好的好友发送，请勿用于骚扰或群发营销。
+## 游泳秩序表解析筛查
+上传秩序表解析入库，按场项/项目/姓名/单位/组别筛查；接力单独成组，人名多选暂存确认，已确认筛选刷新不丢。
+
+安装：切到 `swim-order-panel` 分支，把 `SKILL.md` 放到 `~/workspace/custom-skills/swim_order_panel/SKILL.md`，对 Muse 说「安装秩序筛查」。
 
 ## 许可证
 MIT
