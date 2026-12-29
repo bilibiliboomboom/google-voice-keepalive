@@ -1,6 +1,6 @@
 # 游泳秩序表解析筛查（Muse Skill）
 
-本仓库按分支存放多个 Muse 技能：`main` / `gv-keepalive` 分支是 Google Voice 保活，本分支 `swim-order-panel` 是游泳秩序表解析筛查。
+本仓库按分支存放多个 Muse 技能：`main` 只做索引，`gv-keepalive` 分支是 Google Voice 保活，本分支 `swim-order-panel` 是游泳秩序表解析筛查，以本分支为准。
 
 ## 它做什么
 - 上传游泳比赛秩序表文件，解析入库（文件先保存、解析状态可见、失败可重试不用重传）
@@ -10,7 +10,15 @@
 - 已确认的筛选刷新、返回、展开下拉都不丢
 
 ## 安装
-把本分支的 `SKILL.md` 放到 Muse 的自定义技能目录（`~/workspace/custom-skills/swim_order_panel/SKILL.md`），然后对 Muse 说：「安装秩序筛查」。
+把本分支的 `SKILL.md` 放到 Muse 的自定义技能目录（`~/workspace/custom-skills/swim_order_panel/SKILL.md`），然后对 Muse 说：「安装秩序筛查」。记下安装时的分支 commit 号，方便对照更新。
+
+## 更新与卸载
+- 更新：到本分支看最新提交，重新下载 `SKILL.md` 覆盖本地旧文件，再让 Muse 重新读取技能。
+- 卸载：删掉 `~/workspace/custom-skills/swim_order_panel/`，并让 Muse 删掉筛查面板；已入库的秩序表数据随面板一起删除。
+
+## 权限与隐私
+- 会保存你上传的秩序表文件及解析结果，含参赛者姓名、单位、组别等信息；数据只存在你自己的 Muse 面板里，不会上传到本仓库。
+- 上传新表、覆盖或删除已入库数据都要你本人确认；筛查只读，不改原始数据。
 
 ## 许可证
 MIT
