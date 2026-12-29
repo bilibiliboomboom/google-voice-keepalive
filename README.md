@@ -1,6 +1,6 @@
 # Google Voice 保活（Muse Skill）
 
-给 Muse 用户的一键安装包：防止免费 Google Voice 号码因长期不用被回收。
+给 Muse 用户的一键安装包：防止免费 Google Voice 号码因长期不用被回收。本技能以 `gv-keepalive` 分支为准，`main` 只做索引。
 
 ## 它做什么
 - 建一个「Google Voice 保活面板」：统一状态头（登录是否真能发、调度活没活、本轮发了几位一眼看清）、号码自动获取（默认打码）
@@ -11,9 +11,18 @@
 - 短信收发同步（留言区默认隐藏，不做拨打/接听）
 
 ## 安装
-把本仓库的 `SKILL.md` 放到 Muse 的自定义技能目录（`~/workspace/custom-skills/google_voice_keepalive/SKILL.md`），然后对 Muse 说：「安装 GV 保活」。
+把本分支的 `SKILL.md` 放到 Muse 的自定义技能目录（`~/workspace/custom-skills/google_voice_keepalive/SKILL.md`），然后对 Muse 说：「安装 GV 保活」。记下安装时的分支 commit 号，方便对照更新。
 
 首次使用时 Muse 会打开 Google Voice 网页版登录（凭据走 Secure Vault 保存，之后自行登录发送、不用逐次审核；密码验证码不经过聊天）。若 Google 要求二次验证数字匹配，Muse 会把浏览器页面上的数字报给你，你在手机通知里点「是」再选那个数字即可。
+
+## 更新与卸载
+- 更新：到本分支看最新提交，重新下载 `SKILL.md` 覆盖本地旧文件，再让 Muse 重新读取技能。
+- 卸载：删掉 `~/workspace/custom-skills/google_voice_keepalive/`，并让 Muse 删掉保活面板与定时任务；好友号码、发送日志随面板一起删除。
+
+## 权限与隐私
+- 会登录你的 Google Voice，读取联系人与短信会话，按你勾选的好友发送保活消息；凭据走 Secure Vault，不经过聊天。
+- 好友号码、短信内容、发送日志只存在你自己的 Muse 面板里，不会上传到本仓库。
+- 首次登录、二次验证、勾选发送对象、手动补发都要你本人确认；自动发送只限你已勾选且非勿扰的好友。
 
 ## 说明
 - 个人版 Google Voice 无官方 API，本方案通过已登录网页版操作；登录失效且无法自动恢复时才通知你。
